@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Network Security Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="logo">◈</span><span class="brand">Sentinel AI</span></div>
+    <div class="status"><span class="dot"></span><span id="connection">Checking backend...</span></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">AI-POWERED CYBER DEFENCE</p>
+      <h1>Network Security <span>Monitor</span></h1>
+      <p class="subtitle">Detect unusual network traffic patterns with a machine-learning anomaly detector.</p>
+      <button class="primary" id="analyzeBtn">▶ Analyze sample traffic</button>
+      <button class="secondary" id="clearBtn">Clear results</button>
+    </section>
+
+    <section class="cards">
+      <article class="metric"><p>Total Records</p><strong id="total">—</strong><small>Traffic records analyzed</small></article>
+      <article class="metric"><p>Normal Traffic</p><strong class="green" id="normal">—</strong><small>Within learned pattern</small></article>
+      <article class="metric"><p>Suspicious Traffic</p><strong class="red" id="suspicious">—</strong><small>Requires investigation</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>Traffic analysis</h2><p>AI classification results</p></div>
+        <span class="tag">ISOLATION FOREST</span>
+      </div>
+      <div id="message" class="message">Click “Analyze sample traffic” to run the AI model.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Duration</th><th>Source bytes</th><th>Destination bytes</th><th>Packets</th><th>Failed logins</th><th>Status</th><th>Risk</th></tr></thead>
+          <tbody id="results"><tr><td colspan="8" class="empty">No analysis results yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel info">
+      <h2>How the AI works</h2>
+      <div class="steps">
+        <div><b>01</b><h3>Traffic features</h3><p>Reads duration, byte counts, packet count and failed login count.</p></div>
+        <div><b>02</b><h3>Machine learning</h3><p>Isolation Forest learns typical patterns from example normal traffic.</p></div>
+        <div><b>03</b><h3>Risk indication</h3><p>Unusual records are marked suspicious for a human analyst to review.</p></div>
+      </div>
+      <p class="disclaimer">Educational prototype: sample data is synthetic. A suspicious result is an anomaly, not proof of an attack.</p>
+    </section>
+    <footer>Sentinel AI · Beginner cybersecurity project · Runs locally on your computer</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
